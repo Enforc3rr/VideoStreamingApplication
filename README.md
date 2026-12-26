@@ -1,24 +1,25 @@
 ![Logo](Logo.JPG)
+
 # VideoStreamingApplication
-### Purpose Of This Application 
-These days trend of short videos are on rise youtube recently realsed "Shorts" . So , taking inspiration from Youtube Shorts I decided to make this application which will allow user to upload 120 secs video .
-Unlike Tik-Tok This Application is going to be targeted more towards educational and travel content ( [FireShip.io](https://www.youtube.com/channel/UCsBjURrPoezykLs9EqgamOA) is the living example that educational videos don't need to be long to make it's point)
 
-### Tech Stack
-This Project uses uses Server Side Capabilities of Nodejs and Spring Boot.       
-Reasons To Use ->    
-1) Java for All Kinds of Upload and Conversion Of videos to Different Resolution Process as this process is CPU intensive.So,it's better to handle it in Java.
-2) Nodejs for Playback , Authentication-Authorization as these are just some simple I/O operations which NodeJs is pretty good at.
+A backend for short videos. Users upload a clip of up to 120 seconds and watch it back in several resolutions. YouTube Shorts gave me the idea, but this one is aimed at educational and travel content. [Fireship](https://www.youtube.com/channel/UCsBjURrPoezykLs9EqgamOA) is a good example of how an educational video doesn't need to be long to make its point.
 
+## Tech stack
 
-### Updates :
-- Added Redis Support For Verifying JWT's origin ( By Storing IP of the logged in user in redis cache memory and matching it up during subsequent Requests)
+The server side uses Java and Node.js, each for what it does best:
 
+1. **Java (Spring Boot)** handles uploads and converts videos to different resolutions, because that work is CPU-intensive.
+2. **Node.js** handles playback, authentication and authorization, which are mostly simple I/O.
 
-### Backend Architecture / System's Design
-![System's Design](Architecture1.jpg)
+## Updates
 
-### End Points
+- Added Redis to verify where a JWT comes from: the logged-in user's IP address is stored in Redis and compared on later requests.
+
+## Architecture
+
+![System design](Architecture1.jpg)
+
+## Endpoints
 | End Point      |   Port Number | HTTP Method   |           Description                   |  Required User registration |
 | :---            | :----:  |    :----:     |          :----:                           | ---:   |
 | /video/upload    | 8080 | POST          | To Upload Videos                        |  Yes |
@@ -34,48 +35,57 @@ Reasons To Use ->
 | /video/like/:id|8000 | POST | For Liking The Video |  Yes |
 | /video/dislike/:id|8000 | POST | For Dis-Liking The Video |  Yes |
 
-### Different Models 
-###### - User Registration Model ( To Pass in the Body of the API)
-username*  
-password  
-firstName  
-lastName  
-email*    
-countryOfUser   
-role   
-Here &ast; signify that those fields need to be unique.  
+## Models
 
-###### - Video Details Model ( To Pass in the Body of the API)   
-fileName*  
-videoLength*    
-titleOfVideo   
-captionOfVideo   
-uploadTime*   
-genreOfVideo    
-Here &ast; signify that You Will Receive it as response if uploaded video is going to be of required criteria.   
-###### - Video Details Model ( To Pass in the Body of the API)   
-thumbnailName (same as name of the Video Generated)     
-videoID         
-thumbnailExtension   
+Fields marked with \* must be unique (user) or come from the upload response (video).
 
-### Things Needed To Be Implemented In Future 
-- ~~Authentication-Authorization~~
-- ~~The One who has uploaded can delete the videos~~
-- ~~Adding Likes And DisLikes~~
-- ~~JWT's Origin Verification~~
-- User Interface
-- Handling Some Exceptions  
-- Ability To Add Comments.
-- OAuth Authentication 
-- Need To Add Web Server ( like Nginx ) which supports Reverse Proxy
+### User registration (request body)
 
-### Issues
-1) Thumbnail Uploaded isn't getting converted to lower resolution.
+- username\*
+- password
+- firstName
+- lastName
+- email\*
+- countryOfUser
+- role
 
-### Things to be taken care of before starting the project on your local computer.
-1) Setup the local MongoDB server with VideoStreamingApplcation Database.
-2) Make Sure that you have downloaded the current version of [FFMPEG](https://www.ffmpeg.org/download.html) and make sure you have changed the path . 
-3) Make sure that you have changed the Input and Output file destination of the video that will be converted into different resolutions.
+### Video details (request body)
 
+- fileName\*
+- videoLength\*
+- titleOfVideo
+- captionOfVideo
+- uploadTime\*
+- genreOfVideo
 
-##### If you are a front-end developer pls go through different controller classes to learn about different responses and requests.
+The upload response includes the marked fields when the video meets the requirements.
+
+### Thumbnail details (request body)
+
+- thumbnailName (same as the name of the video)
+- videoID
+- thumbnailExtension
+
+## To do
+
+- [x] Authentication and authorization
+- [x] Let uploaders delete their own videos
+- [x] Likes and dislikes
+- [x] JWT origin verification
+- [ ] User interface
+- [ ] Better exception handling
+- [ ] Comments
+- [ ] OAuth login
+- [ ] A web server with a reverse proxy, such as Nginx
+
+## Known issues
+
+1. Uploaded thumbnails aren't converted to a lower resolution.
+
+## Running it locally
+
+1. Set up a local MongoDB server with a database named `VideoStreamingApplication`.
+2. Install a current version of [FFmpeg](https://www.ffmpeg.org/download.html) and update its path in the code.
+3. Update the input and output folders for the converted videos.
+
+If you're a front-end developer, read the controller classes to see each request and response.

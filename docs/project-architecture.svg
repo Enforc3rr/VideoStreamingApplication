@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="dia" viewBox="0 0 560 435" role="img" aria-label="Java handles upload and transcoding, Node.js handles playback">
+<style>
+.dia{font-family:ui-sans-serif,system-ui,sans-serif}.dia text{fill:#17181c;font-size:16px;font-weight:500}.dia .lbl-sm{fill:#5f636b;font-family:ui-monospace,monospace;font-size:13px;font-weight:400}.dia .head{font-weight:650;font-size:17px}
+.dia .box{fill:#fff;stroke:#17181c;stroke-width:1.5}.dia .box-soft{fill:#f6f7f8;stroke:#c9ccd1;stroke-width:1.5}.dia .box-accent{fill:#e6f0ff;stroke:#0b6bcb;stroke-width:1.5}.dia .line{fill:none;stroke:#5f636b;stroke-width:1.5}.dia .arrowhead{fill:#5f636b}.dia .dash{stroke-dasharray:5 5}
+@media (prefers-color-scheme:dark){.dia text{fill:#eceef1}.dia .lbl-sm{fill:#9a9fa8}.dia .box{fill:#131417;stroke:#eceef1}.dia .box-soft{fill:#0c0d0f;stroke:#3a3d44}.dia .box-accent{fill:#10233d;stroke:#4b9bff}.dia .line{stroke:#9a9fa8}.dia .arrowhead{fill:#9a9fa8}}
+</style>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path class="arrowhead" d="M0,0 L8,4 L0,8 z"/></marker></defs>
+<rect class="box-soft" x="195" y="10" width="170" height="50" rx="10"/><text x="280" y="41" text-anchor="middle">Client</text>
+<rect class="box-accent" x="20" y="120" width="220" height="60" rx="10"/><text x="130" y="148" text-anchor="middle">Spring Boot service</text><text class="lbl-sm" x="130" y="168" text-anchor="middle">upload, transcode</text>
+<rect class="box-accent" x="320" y="120" width="220" height="60" rx="10"/><text x="430" y="148" text-anchor="middle">Node.js service</text><text class="lbl-sm" x="430" y="168" text-anchor="middle">playback, accounts, search</text>
+<path class="line" d="M245,60 L150,118" marker-end="url(#a)"/>
+<path class="line" d="M315,60 L410,118" marker-end="url(#a)"/>
+<text class="lbl-sm" x="150" y="92" text-anchor="middle">upload</text>
+<text class="lbl-sm" x="414" y="92" text-anchor="middle">watch</text>
+<rect class="box" x="20" y="240" width="220" height="60" rx="10"/><text x="130" y="268" text-anchor="middle">FFmpeg</text><text class="lbl-sm" x="130" y="288" text-anchor="middle">3 parallel conversions</text>
+<path class="line" d="M130,180 L130,238" marker-end="url(#a)"/>
+<rect class="box-soft" x="110" y="360" width="240" height="60" rx="10"/><text x="230" y="388" text-anchor="middle">Disk</text><text class="lbl-sm" x="230" y="408" text-anchor="middle">240p, 480p, 1080p</text>
+<path class="line" d="M130,300 L170,358" marker-end="url(#a)"/>
+<path class="line dash" d="M380,180 L300,358" marker-end="url(#a)" marker-start="url(#a)"/>
+<rect class="box-soft" x="400" y="360" width="140" height="60" rx="10"/><text x="470" y="388" text-anchor="middle">MongoDB</text><text class="lbl-sm" x="470" y="408" text-anchor="middle">users, videos</text>
+<path class="line" d="M480,180 L480,358" marker-end="url(#a)" marker-start="url(#a)"/>
+<text class="lbl-sm" x="348" y="285" text-anchor="start">byte ranges</text>
+</svg>
